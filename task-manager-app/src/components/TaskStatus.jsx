@@ -1,50 +1,41 @@
-import React from "react";
+import React, { useState } from "react";
 
 const TaskStatus = () => {
-    return (
+  const [activeIndex, setActiveIndex] = useState(null); // Track which div is clicked
+
+  const handleClick = (index) => {
+    setActiveIndex(index);
+  };
+
+  const boxes = ["All", "Active", "Completed"]; // Your three boxes
+
+  return (
+    <div
+      style={{
+        width: "480px",
+        height: "40px",
+        display: "flex",
+        justifyContent: "space-evenly",
+      }}
+    >
+      {boxes.map((box, index) => (
         <div
-            style={{
-                width: "480px",
-                height: "40px",
-                display: "flex",
-                justifyContent: "space-evenly",
-            }}
+          key={index}
+          onClick={() => handleClick(index)}
+          style={{
+            width: "160px",
+            backgroundColor: activeIndex === index ? "#FDCEDF" : "white",
+            display: "flex",
+            justifyContent: "center",
+            alignItems: "center",
+            cursor: "pointer", // optional: makes it clear it’s clickable
+          }}
         >
-            <div
-                style={{
-                    width: "160px",
-                    backgroundColor: "#FDCEDF",
-                    display: 'flex',
-                    justifyContent: "center",
-                    alignItems: "center",
-                }}
-            >
-                1
-            </div>
-            <div
-                style={{
-                    width: "160px",
-                    backgroundColor: "white",
-                    display: 'flex',
-                    justifyContent: "center",
-                    alignItems: "center",
-                }}
-            >
-                2
-            </div>
-            <div
-                style={{
-                    width: "160px",
-                    backgroundColor: "#FDCEDF",
-                    display: 'flex',
-                    justifyContent: "center",
-                    alignItems: "center",
-                }}
-            >
-                3
-            </div>
+          {box}
         </div>
-    );
+      ))}
+    </div>
+  );
 };
 
 export default TaskStatus;
